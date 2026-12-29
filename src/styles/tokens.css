@@ -1,0 +1,122 @@
+/* Hallmark · shape: сходинки черг, далі розділи за шляхом покупця · genre: editorial · theme: custom · job: buy · idea: "«Каскад» - це сходинки з черг від порожнього місця до готового будинку, а «Ярко» - бурштиновий колір його фасаду" · vibe: "денний фасад, бурштин, графіт, щільний шрифт"
+ * paper: #F3F4F1 · accent: #F5B50A · display: Fira Sans Extra Condensed 800 · body: Golos Text · hero: бурштинове поле, H1 у три рядки, чотири сходинки з фото на всю ширину · nav: графітова закріплена смуга, якорі й номер телефону · footer: продовження графітових контактів, два логотипи, соцмережі · imagery: client photos · signature: чотири сходинки черг, які є навігацією
+ * axes: mid/grotesk-heavy/chromatic-amber · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, багато підписів у сходинках; на телефоні лишили номер і одне слово */
+/* Hallmark · waive 23 · posture: committed у штампі, бурштин є кольором поверхні · amber is the hero surface taken from the real facade, concept section 5 sets it as the field and not as a signal */
+/* Hallmark · waive 39b · button 60/56 px, tab 64 px · concept 8.1 and 8.3 set this button and tab height because the phone call is the main action of the page */
+/* Hallmark · waive 44c · theme: custom, hero: бурштинове поле зі сходинками · the hero steps rise from left to right across the full width, so the photo centre follows the steps and not the text */
+/* Hallmark · answered F4 · one button role in two surface colours: graphite on amber and plaster, amber on graphite, where a graphite button would be invisible */
+:root {
+  /* Колір */
+  --color-amber: #F5B50A;
+  --color-amber-hover: #FFC933;
+  --color-graphite: #23272B;
+  --color-graphite-hover: #343A40;
+  --color-plaster: #F3F4F1;
+  --color-sheet: #FDFDFB;
+  --color-sky: #D9E8F6;
+  --color-muted: #555C62;
+  --color-muted-dark: #B9BEC1;
+  --color-bg: var(--color-plaster);
+  --color-text: var(--color-graphite);
+  --color-accent: var(--color-amber);
+  --color-accent-ink: var(--color-graphite);
+  --color-focus: var(--color-graphite);
+
+  /* Шрифти */
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+
+  /* Розміри тексту: телефон */
+  --text-h1: clamp(34px, 10.8vw, 64px);
+  --text-h2: 38px;
+  --text-h3: 30px;
+  --text-figure: 112px;
+  --text-phone: 52px;
+  --text-area: 64px;
+  --text-menu: 34px;
+  --text-tel: 26px;
+  --text-size: 30px;
+  --text-step: 24px;
+  --text-status: 20px;
+  --text-lead: 16px;
+  --text-body: 16px;
+  --text-caption: 14px;
+  --text-tiny: 13px;
+
+  /* Відступи */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-18: 72px;
+  --space-22: 88px;
+  --space-30: 120px;
+  --gutter: var(--space-4);
+  --edge: var(--gutter);
+  --col-gap: var(--space-3);
+  --section: var(--space-18);
+  --section-tight: var(--space-18);
+
+  /* Форма */
+  --radius: 0;
+  --frame: 6px;
+  --container: 1440px;
+  --header-h: 60px;
+  --bar-h: 64px;
+  --button-h: 56px;
+
+  /* Рух */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-fade: 240ms;
+  --dur-frame: 280ms;
+  --dur-line: 400ms;
+  --dur-step: 450ms;
+  --stagger-step: 50ms;
+
+  /* Шари */
+  --z-raised: 1;
+  --z-bar: 200;
+  --z-header: 300;
+  --z-tooltip: 600;
+}
+@media (min-width: 700px) {
+  :root {
+    --text-h1: clamp(56px, 6.2vw, 120px);
+    --text-h2: 48px;
+    --text-lead: 18px;
+    --text-body: 17px;
+    --text-caption: 15px;
+    --text-tiny: 15px;
+    --gutter: var(--space-8);
+    --col-gap: var(--space-6);
+    --section: var(--space-22);
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    /* До 1440 px формула концепції; ширше H1 росте повільніше, щоб стояти на лінії контенту й не заходити на сходинку 2 черги. */
+    --text-h1: clamp(56px, min(6.2vw, 78px + .98vw), 120px);
+    --text-h2: 64px;
+    --text-h3: 40px;
+    --text-figure: 208px;
+    --text-phone: 144px;
+    --text-step: 30px;
+    --text-status: 22px;
+    --gutter: var(--space-12);
+    --section: var(--space-30);
+    --section-tight: var(--space-22);
+    --frame: 8px;
+    --header-h: 72px;
+    --button-h: 60px;
+    --edge: max(var(--gutter), 50vw - var(--container) / 2 + var(--gutter));
+    --dur-line: 600ms;
+    --dur-step: 700ms;
+    --stagger-step: 90ms;
+  }
+}

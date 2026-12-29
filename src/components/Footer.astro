@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo/zlagoda-bud.png";
+import parent from "../assets/logo/yarkovytsia.png";
+import FutureLink from "./FutureLink.astro";
+import { site, socials } from "../data/home";
+---
+<footer class="footer on-graphite">
+  <div class="wrap footer__in">
+    <div class="footer__logos">
+      <a href="#hero" aria-label="Злагода-Буд, на початок сторінки"><Image src={logo} alt="" format="webp" loading="lazy" /></a>
+      <Image src={parent} alt="Ярковиця" format="webp" loading="lazy" />
+    </div>
+    <ul class="footer__links" data-rec="SMM-R003">
+      {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+      <li><FutureLink note={site.futureNote}>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer__in { padding-bottom: var(--space-12); }
+  .footer__logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-muted); }
+  .footer__logos a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__logos :global(img) { width: auto; height: 36px; }
+  .footer__logos > :global(img) { height: 20px; }
+  .footer__links { display: grid; margin-top: var(--space-4); }
+  .footer__links a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+  .footer__links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .footer__links a:active { transform: translateY(2px); }
+  @media (min-width: 700px) { .footer__links { display: flex; flex-wrap: wrap; column-gap: var(--space-8); } }
+  @media (min-width: 1100px) {
+    .footer__in { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; }
+    .footer__in::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--color-muted); margin-bottom: var(--space-8); }
+    .footer__logos { padding-top: 0; border-top: 0; }
+    .footer__links { margin-top: 0; }
+    .footer__links :global(.future-link__note) { left: auto; right: 0; }
+  }
+</style>

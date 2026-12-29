@@ -1,0 +1,8 @@
+---
+// Оболонка блоку: id зі списку sections концепції, поверхня, data-rec, назва за h2 (id="<id>-title").
+interface Props { id: string; surface: "amber" | "graphite" | "plaster" | "sky"; rec?: string; class?: string }
+const { id, surface, rec, class: cls } = Astro.props;
+---
+<section id={id} data-rec={rec} class:list={[`on-${surface}`, cls]} aria-labelledby={`${id}-title`}>
+  <slot />
+</section>

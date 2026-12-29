@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo/zlagoda-bud.png";
+import { nav, phone } from "../data/home";
+---
+<header class="header on-graphite">
+  <div class="header__in">
+    <a class="header__logo" href="#hero" aria-label="Злагода-Буд, на початок сторінки">
+      <Image src={logo} alt="" width={270} height={68} format="webp" loading="eager" />
+    </a>
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>{nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+    </nav>
+    <a class="header__tel" href={phone.href} aria-label={`Подзвонити ${phone.label}`}>{phone.label}</a>
+    <a class="icon header__call" href={phone.href} aria-label="Подзвонити у відділ продажу">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+    <button class="icon header__open js-only" type="button" aria-label="Відкрити меню" aria-haspopup="dialog" data-menu-open>
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<dialog class="menu on-graphite" aria-label="Меню" data-menu>
+  <div class="menu__top">
+    <button class="icon" type="button" aria-label="Закрити меню" data-menu-close>
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Меню сторінки">
+    <ul>{nav.map((i) => <li><a class="menu__link" href={i.href}>{i.label}</a></li>)}</ul>
+  </nav>
+  <a class="button menu__call" href={phone.href}>Подзвонити {phone.label}</a>
+</dialog>
+
+<script>
+  // Нативний <dialog>: Esc закриває, фокус повертається на кнопку меню.
+  const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
+  const open = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  if (menu && open) {
+    open.addEventListener("click", () => menu.showModal());
+    menu.querySelector("[data-menu-close]")?.addEventListener("click", () => menu.close());
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.close()));
+    window.matchMedia("(min-width: 1100px)").addEventListener("change", (e) => { if (e.matches && menu.open) menu.close(); });
+  }
+</script>
+
+<style>
+  .header { position: sticky; top: 0; z-index: var(--z-header); }
+  .header__in { display: flex; align-items: center; gap: var(--space-2); min-height: var(--header-h); padding-inline: var(--edge); }
+  .header__logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+  .header__logo img { width: auto; height: 32px; }
+  .header__nav, .header__tel { display: none; }
+  .icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--color-plaster); }
+  .icon:hover { color: var(--color-amber); }
+  .icon:active { transform: translateY(2px); }
+  .header__call { color: var(--color-amber); }
+  .header__call:hover { color: var(--color-amber-hover); }
+  .header a:focus-visible, .icon:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 0; }
+
+  .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--gutter) var(--space-6); border: 0; overscroll-behavior: contain; }
+  .menu[open] { display: flex; flex-direction: column; }
+  .menu::backdrop { background: var(--color-graphite); }
+  .menu__top { display: flex; align-items: center; justify-content: flex-end; min-height: var(--header-h); }
+  .menu__link { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-weight: 800; font-size: var(--text-menu); line-height: 1.1; text-decoration: none; }
+  .menu__link:hover { color: var(--color-amber); }
+  .menu__link:active { transform: translateY(2px); }
+  .menu__link:focus-visible { outline: 3px solid var(--color-amber); outline-offset: -3px; }
+  .menu__call { flex: none; margin-top: auto; }
+
+  /* Без JavaScript розділи доступні рядком під логотипом */
+  :global(html:not(.js)) .header { position: static; }
+  :global(html:not(.js)) .header__in { flex-wrap: wrap; }
+  :global(html:not(.js)) .header__nav { display: block; order: 1; width: 100%; }
+  .header__nav ul { display: flex; flex-wrap: wrap; column-gap: var(--space-6); }
+  .header__nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+  .header__nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .header__nav a:active { transform: translateY(2px); }
+
+  @media (min-width: 1100px) {
+    .header__in, :global(html:not(.js)) .header__in { flex-wrap: nowrap; gap: var(--space-8); }
+    .header__logo img { height: 40px; }
+    .header__nav, :global(html:not(.js)) .header__nav { display: block; order: 0; width: auto; }
+    .header__nav ul { flex-wrap: nowrap; }
+    .header__nav a { font-size: var(--text-caption); }
+    .header__tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-amber); font-family: var(--font-display); font-weight: 800; font-size: var(--text-tel); line-height: 1; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .header__tel:hover { color: var(--color-amber-hover); }
+    .header__tel:active { transform: translateY(2px); }
+    .header__call, .header__open { display: none; }
+  }
+</style>

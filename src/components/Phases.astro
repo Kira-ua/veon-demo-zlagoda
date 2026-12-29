@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import { phases, phone } from "../data/home";
+---
+<Section id="cherhy" surface="graphite" rec="R-002" class="section">
+  <div class="wrap">
+    <h2 id="cherhy-title">Оберіть чергу за етапом</h2>
+    <ul class="phases">
+      {phases.map((p) => (
+        <li class={`phase phase--${p.n}`} id={`cherha-${p.n}`}>
+          <h3>{p.n}&nbsp;черга</h3>
+          <div class="phase__body">
+            <p class="phase__status">{p.status}</p>
+            {p.meta.map((m) => <p class="caption">{m}</p>)}
+          </div>
+          <a class="link" href={phone.href} aria-label={`${p.action}: подзвонити ${phone.label}`}>{p.action}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .phases { margin-top: var(--space-8); }
+  .phase { position: relative; padding-block: var(--space-6); border-top: 1px solid var(--color-muted); }
+  .phase__body { margin-top: var(--space-3); }
+  .phase__status { font-size: var(--text-status); line-height: 1.35; }
+  .phase__body .caption { margin-top: var(--space-1); }
+  .phase .link { margin-top: var(--space-2); color: var(--color-amber); white-space: nowrap; }
+  .phase .link:hover { color: var(--color-amber-hover); }
+  /* Рама вибору навколо рядка */
+  .phase::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); border: var(--frame) solid var(--color-amber); opacity: 0; pointer-events: none; }
+  .phase:target::after, .phase:focus-within::after { opacity: 1; }
+  @media (hover: hover) { .phase:hover::after { opacity: 1; } }
+
+  @media (min-width: 700px) {
+    .phases { margin-top: var(--space-12); }
+    .phase { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; column-gap: var(--col-gap); align-items: start; padding-block: var(--space-8); }
+    .phase__body { margin-top: 0; }
+    .phase .link { margin-top: calc(-1 * var(--space-2)); }
+  }
+  @media (min-width: 1100px) {
+    .phases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); margin-top: var(--space-18); }
+    .phase { grid-template-columns: subgrid; }
+    .phase--1 { grid-column: 1 / -1; }
+    .phase--2 { grid-column: 2 / -1; }
+    .phase--3 { grid-column: 3 / -1; }
+    .phase--5 { grid-column: 4 / -1; }
+    .phase h3 { grid-column: 1 / span 2; }
+    .phase__body { grid-column: 3 / span 4; }
+    .phase .link { grid-column: -4 / -1; justify-self: end; }
+    .phase::after { inset-inline: calc(-1 * var(--space-6)); }
+  }
+</style>

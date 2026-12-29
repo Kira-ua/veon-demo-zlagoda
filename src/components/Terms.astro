@@ -1,0 +1,32 @@
+---
+import Section from "./Section.astro";
+import { phone } from "../data/home";
+---
+<Section id="rozterminuvannya" surface="amber" rec="R-005" class="section terms">
+  <div class="wrap">
+    <h2 id="rozterminuvannya-title">Розтермінування на&nbsp;3 і&nbsp;5&nbsp;черги</h2>
+    <div class="terms__figures grid">
+      <p class="terms__term"><span class="terms__n">24</span> місяці, максимальний строк</p>
+      <p class="terms__share"><span class="terms__n">30%</span> перший внесок</p>
+    </div>
+    <div class="terms__foot">
+      <p>Розрахунок для вашої квартири назве менеджер</p>
+      <a class="button" href={phone.href} aria-label={`Запитати про умови: подзвонити ${phone.label}`}>Запитати про умови<span class="is-desk">: {phone.label}</span></a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .terms__figures { margin-top: var(--space-8); }
+  .terms__figures p { font-size: var(--text-status); line-height: 1.35; }
+  .terms__n { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--text-figure); line-height: .9; letter-spacing: -.012em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .terms__share { margin-top: var(--space-8); margin-left: calc((100% + var(--col-gap)) / 4); }
+  .terms__foot { display: grid; gap: var(--space-4); margin-top: var(--space-12); }
+  @media (min-width: 700px) {
+    .terms__figures { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); margin-top: var(--space-12); }
+    .terms__term { grid-column: 1 / span 5; }
+    .terms__share { grid-column: 6 / span 5; margin: var(--space-18) 0 0; }
+    .terms__foot { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-18); }
+  }
+  @media (min-width: 1100px) { .terms__n { line-height: .85; margin-bottom: var(--space-3); } }
+</style>

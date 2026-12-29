@@ -1,0 +1,50 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import { quarters } from "../data/home";
+---
+<Section id="kvartaly" surface="plaster">
+  <div class="wrap">
+    <div class="quarters grid">
+      <div class="quarters__text">
+        <h2 id="kvartaly-title">Квартали, які вже завершено</h2>
+        <p>За 15 років роботи здано більше 10 житлових комплексів. «Злагода-Буд» – структурний підрозділ БК «Ярковиця».</p>
+      </div>
+      <div class="quarters__list">
+        <ul>
+          {quarters.map((q) => (
+            <li>
+              <Picture src={q.image} alt={q.alt} widths={[224, 336, 432, 648]} sizes="(min-width: 700px) 260px, 200px" formats={["avif"]} fallbackFormat="webp" quality={70} loading="lazy" />
+              <div>
+                <h3>{q.name}</h3>
+                <p>{q.address}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="caption">Візуалізації забудовника</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .quarters { padding-block: var(--section-tight); border-top: 1px solid var(--color-muted); }
+  .quarters__text p { margin-top: var(--space-4); }
+  .quarters__list { margin-top: var(--space-8); }
+  li { display: flex; align-items: center; gap: var(--space-4); }
+  li + li { margin-top: var(--space-4); }
+  li :global(picture) { flex: none; width: 112px; height: 112px; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  li p { margin-top: var(--space-1); }
+  .caption { margin-top: var(--space-4); }
+  @media (min-width: 700px) {
+    li { gap: var(--space-8); }
+    li :global(picture) { width: 216px; height: 144px; }
+  }
+  @media (min-width: 1100px) {
+    .quarters__text { grid-column: 1 / span 4; }
+    .quarters__list { grid-column: 6 / -1; margin-top: 0; }
+    li + li { margin-top: var(--space-6); }
+  }
+</style>

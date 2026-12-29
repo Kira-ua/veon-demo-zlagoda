@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import CallBar from "../components/CallBar.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Location from "../components/Location.astro";
+import Phases from "../components/Phases.astro";
+import Plans from "../components/Plans.astro";
+import Progress from "../components/Progress.astro";
+import Quarters from "../components/Quarters.astro";
+import Terms from "../components/Terms.astro";
+import ZoomDialog from "../components/ZoomDialog.astro";
+import { email, otherPhones, phone, site, socials } from "../data/home";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  telephone: [phone, ...otherPhones].map((p) => p.href.replace("tel:", "")),
+  email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Василіянок, 15, 4 поверх",
+    addressLocality: "Івано-Франківськ",
+    addressCountry: "UA",
+  },
+  sameAs: socials.filter((s) => s.label === "Instagram" || s.label === "Facebook").map((s) => s.href),
+};
+---
+<Base lang="uk" title={site.title} description={site.description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
+  <Header slot="header" />
+  <Hero />
+  <Phases />
+  <Plans />
+  <Terms />
+  <Progress />
+  <Location />
+  <Quarters />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <CallBar />
+    <ZoomDialog />
+  </Fragment>
+</Base>

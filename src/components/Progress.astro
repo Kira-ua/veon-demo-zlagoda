@@ -1,0 +1,81 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { months, site } from "../data/home";
+// Моноліт у звітах 2026 року має лише 3 черга; фото фасадів клієнт не підписав, тому черги не називаємо.
+const caption = (alt: string, label: string) => `${alt.startsWith("Моноліт") ? "3\u00a0черга" : "Фасад комплексу"}, ${label.toLowerCase()}`;
+---
+<Section id="khid" surface="sky" rec="R-004" class="section khid">
+  <div class="wrap">
+    <h2 id="khid-title">Що зробили з&nbsp;травня до&nbsp;серпня&nbsp;2026</h2>
+    <div class="khid__view grid">
+      <div class="months choice js-only" role="tablist" aria-label="Місяць звіту" data-tabs>
+        {months.map((m, i) => (
+          <button class="month" type="button" role="tab" id={`tab-${m.key}`} aria-controls={`report-${m.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{m.label.replace(" 2026", "")}<span>&nbsp;2026</span></button>
+        ))}
+      </div>
+      {months.map((m, i) => (
+        <div class="report" role="tabpanel" id={`report-${m.key}`} aria-labelledby={`tab-${m.key}`} data-active={i === 0}>
+          <h3 class="report__title">{m.label}</h3>
+          <figure class="report__main">
+            <Picture src={m.photos[0]!.image} alt={m.photos[0]!.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 1440px) 1002px, (min-width: 1100px) 70vw, 100vw" formats={["avif"]} fallbackFormat="webp" quality={68} loading="lazy" />
+            <figcaption>{caption(m.photos[0]!.alt, m.label)}</figcaption>
+          </figure>
+          <div class="report__text">{m.text.map((t) => <p>{t}</p>)}<p class="khid__all"><FutureLink note={site.futureNote}>Усі звіти</FutureLink></p></div>
+          <figure class="report__second">
+            <Picture src={m.photos[1]!.image} alt={m.photos[1]!.alt} widths={[480, 800, 1200]} sizes="(min-width: 1440px) 660px, (min-width: 1100px) 46vw, 100vw" formats={["avif"]} fallbackFormat="webp" quality={68} loading="lazy" />
+            <figcaption>{caption(m.photos[1]!.alt, m.label)}</figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { initTabs } from "../scripts/tabs";
+  document.querySelectorAll<HTMLElement>("#khid [data-tabs]").forEach(initTabs);
+</script>
+
+<style is:global>
+  .khid__view { margin-top: var(--space-8); }
+  .months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .month { min-height: 48px; padding: 0 var(--space-2); border: 1px solid var(--color-graphite); background: none; font-weight: 600; white-space: nowrap; }
+  .month span { display: none; }
+  .month + .month { border-left: 0; }
+  .month:hover { background: var(--color-plaster); }
+  .month:active { transform: translateY(2px); }
+  .month:focus-visible { position: relative; z-index: 2; }
+  .month[aria-selected="true"] { background: var(--color-graphite); color: var(--color-plaster); }
+
+  .report__title { margin-top: var(--space-8); }
+  .js .report__title, .js .report:not([data-active]) { display: none; }
+  .report figure { margin-top: var(--space-4); }
+  .report figure img { width: 100%; aspect-ratio: 1.91; object-fit: cover; }
+  .report figcaption { margin-top: var(--space-2); font-size: var(--text-caption); line-height: 1.4; }
+  .report__main { margin-inline: calc(-1 * var(--gutter)); }
+  .report__main figcaption { padding-inline: var(--gutter); }
+  .report .report__second img { aspect-ratio: 4 / 3; }
+  .report__text { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+  .js .report[data-active] img { animation: photo-in var(--dur-fade) var(--ease-out); }
+  @keyframes photo-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (min-width: 700px) {
+    .month span { display: inline; }
+    .report .report__second img { aspect-ratio: 1.91; }
+  }
+  @media (min-width: 1100px) {
+    .khid__view { margin-top: var(--space-12); grid-template-rows: auto 1fr auto; }
+    .months { grid-column: 10 / -1; grid-row: 1; grid-template-columns: minmax(0, 1fr); z-index: 2; }
+    .month { min-height: 56px; padding-inline: var(--space-4); text-align: left; }
+    .month + .month { border-left: 1px solid var(--color-graphite); border-top: 0; }
+    .js .report[data-active] { display: grid; grid-column: 1 / -1; grid-row: 1 / span 3; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+    html:not(.js) .report { grid-column: 1 / -1; }
+    .report .report__main { grid-column: 1 / span 9; grid-row: 1 / span 2; position: relative; z-index: var(--z-raised); margin: 0; }
+    .report__main figcaption { position: absolute; top: 100%; left: 0; padding: 0; }
+    .report__text { grid-column: 1 / span 5; grid-row: 3; align-content: start; margin-top: var(--space-18); font-size: var(--text-status); line-height: 1.45; }
+    .khid__all { font-size: var(--text-body, 1rem); }
+    .report .report__second { grid-column: 7 / -1; grid-row: 3; margin-top: calc(-1 * var(--space-18)); }
+  }
+</style>

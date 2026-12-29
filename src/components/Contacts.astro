@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import { email, office, otherPhones, phone } from "../data/home";
+---
+<Section id="kontakty" surface="graphite" rec="R-012" class="section contacts">
+  <div class="wrap">
+    <h2 id="kontakty-title">Подзвоніть у&nbsp;відділ продажу</h2>
+    <a class="contacts__main" href={phone.href} aria-label={`Подзвонити ${phone.label}`}>{phone.label}</a>
+    <a class="button contacts__call" href={phone.href}>Подзвонити у відділ продажу</a>
+    <dl class="contacts__more">
+      <div>
+        <dt>Інші номери</dt>
+        {otherPhones.map((p) => <dd><a class="row" href={p.href}>{p.label}</a><span class="visually-hidden">; </span></dd>)}
+      </div>
+      <div>
+        <dt>Пошта</dt>
+        <dd><a class="row" href={`mailto:${email}`}>{email}</a></dd>
+      </div>
+      <div>
+        <dt>Офіс</dt>
+        <dd class="contacts__address">{office.lines.map((l) => <span>{l} </span>)}</dd>
+        <dd><a class="link" href={office.map} target="_blank" rel="noopener noreferrer" aria-label="Прокласти маршрут до офісу, відкриється карта в новій вкладці">Прокласти маршрут</a></dd>
+      </div>
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .contacts__main { display: inline-block; margin-top: var(--space-6); color: var(--color-amber); font-family: var(--font-display); font-weight: 800; font-size: var(--text-phone); line-height: 1; letter-spacing: -.012em; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .contacts__main:hover { color: var(--color-amber-hover); }
+  .contacts__main:active { transform: translateY(2px); }
+  .contacts__call { width: 100%; margin-top: var(--space-6); }
+  .contacts__more { display: grid; gap: var(--space-8); margin-top: var(--space-12); }
+  dt { color: var(--color-muted-dark); font-size: var(--text-caption); line-height: 1.4; }
+  .row { display: inline-flex; align-items: center; min-height: 48px; font-size: var(--text-lead); text-decoration: none; }
+  .row:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .row:active { transform: translateY(2px); }
+  .contacts__address { padding-top: var(--space-3); font-size: var(--text-lead); }
+  .contacts__address span { display: block; }
+  @media (min-width: 700px) {
+    .contacts__call { width: auto; }
+    .contacts__more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  }
+  @media (min-width: 1100px) {
+    .contacts__call { display: none; }
+    .contacts__more { margin-top: var(--space-18); }
+  }
+</style>
